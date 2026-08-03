@@ -31,7 +31,7 @@
         Um novo deposito foi creditado na sua carteira.
       </p>
 
-      <div class="amount">+ {{ amount }} {{ coin }}</div>
+      <div class="amount">+ {{ amount }} {{ coin }}{% if coinName %} ({{ coinName }}){% endif %}</div>
 
       <div class="card">
         {% if desc %}

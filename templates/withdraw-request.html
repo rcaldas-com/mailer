@@ -29,7 +29,7 @@
       <h1>Novo pedido de saque</h1>
       <p>Um usuario solicitou um saque na carteira.</p>
 
-      <div class="amount">{{ amount }} {{ coin }}</div>
+      <div class="amount">{{ amount }} {{ coin }}{% if coinName %} ({{ coinName }}){% endif %}</div>
 
       <div class="card">
         <table class="row" cellpadding="0" cellspacing="0" role="presentation"><tr>

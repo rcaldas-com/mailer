@@ -33,11 +33,11 @@
       {% if status == 'completed' %}
         <h1>Saque concluido</h1>
         <p>Ola, <b>{{ name }}</b>!<br>Seu saque foi processado com sucesso.</p>
-        <div class="amount ok">- {{ amount }} {{ coin }}</div>
+        <div class="amount ok">- {{ amount }} {{ coin }}{% if coinName %} ({{ coinName }}){% endif %}</div>
       {% else %}
         <h1>Pedido de saque recusado</h1>
         <p>Ola, <b>{{ name }}</b>!<br>Seu pedido de saque nao pode ser processado.</p>
-        <div class="amount no">{{ amount }} {{ coin }}</div>
+        <div class="amount no">{{ amount }} {{ coin }}{% if coinName %} ({{ coinName }}){% endif %}</div>
       {% endif %}
 
       <div class="card">
