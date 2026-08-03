@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cotação suspeita</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+      table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+      body { margin: 0; padding: 0; width: 100% !important; height: 100% !important; }
+      .container { max-width: 420px; margin: 0 auto; background: #f9fafb; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 32px 20px; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .logo { display: block; margin: 0 auto 24px auto; max-height: 72px; width: auto; }
+      h1 { font-size: 1.4rem; margin-bottom: 12px; text-align: center; }
+      .tripped { color: #b91c1c; }
+      .recovered { color: #059669; }
+      p { color: #4b5563; font-size: 1rem; margin-bottom: 16px; text-align: center; }
+      .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px 20px; margin: 20px 0; }
+      .row { width: 100%; font-size: 1rem; color: #374151; margin: 4px 0; border-collapse: collapse; }
+      .row td { padding: 0; }
+      .row .label { color: #6b7280; text-align: left; }
+      .row .value { font-weight: 600; color: #111827; text-align: right; }
+      .footer { font-size: 0.9rem; color: #9ca3af; text-align: center; margin-top: 24px; }
+      a { color: #059669; }
+      @media (max-width: 480px) { .container { padding: 18px 4vw; } }
+    </style>
+  </head>
+  <body style="background: #e0e7ef;">
+    <div class="container">
+      {% if logo_url %}<img src="{{ logo_url }}" alt="{{ app }}" class="logo" />{% endif %}
+
+      {% if kind == 'tripped' %}
+        <h1 class="tripped">⚠ Disjuntor de cotação acionado</h1>
+        <p>
+          A cotação de <b>{{ coin }}</b> desviou {{ deviationPct }}% da média histórica recente
+          e foi considerada suspeita. Conversões e saques dessa moeda estão
+          <b>bloqueados</b> até normalizar ou até você liberar manualmente.
+        </p>
+      {% else %}
+        <h1 class="recovered">Cotação normalizada</h1>
+        <p>
+          A cotação de <b>{{ coin }}</b> voltou perto da média histórica e o
+          disjuntor foi liberado automaticamente. Conversões e saques dessa
+          moeda voltaram ao normal.
+        </p>
+      {% endif %}
+
+      <div class="card">
+        <table class="row" cellpadding="0" cellspacing="0" role="presentation"><tr>
+          <td class="label">{% if kind == 'tripped' %}Preço suspeito{% else %}Preço atual{% endif %}:</td>
+          <td class="value">R$ {{ price }}</td>
+        </tr></table>
+        <table class="row" cellpadding="0" cellspacing="0" role="presentation"><tr>
+          <td class="label">Média histórica:</td>
+          <td class="value">R$ {{ baselineAvg }}</td>
+        </tr></table>
+      </div>
+
+      {% if kind == 'tripped' %}
+      <p style="font-size:0.95rem; color:#6b7280;">
+        {% if walletUrl %}<a href="{{ walletUrl }}">Acesse a Visão geral</a>{% else %}Acesse a Visão geral{% endif %}
+        para liberar manualmente se a cotação já estiver correta.
+      </p>
+      {% endif %}
+
+      <div class="footer">
+        {{ app }}<br>
+        &copy; {{ now().year }}
+      </div>
+    </div>
+  </body>
+</html>
