@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Aprovar tunel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+      table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+      body { margin: 0; padding: 0; width: 100% !important; height: 100% !important; }
+      .container { max-width: 420px; margin: 0 auto; background: #f9fafb; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 32px 20px; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .logo { display: block; margin: 0 auto 24px auto; max-height: 72px; width: auto; }
+      h1 { font-size: 1.5rem; color: #22223b; margin-bottom: 12px; text-align: center; }
+      p { color: #4b5563; font-size: 1rem; margin-bottom: 24px; text-align: center; }
+      .button { display: block; width: 100%; background: #27272a; color: #fff !important; text-decoration: none; padding: 14px 0; border-radius: 8px; font-size: 1.1rem; font-weight: 600; text-align: center; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+      .key { word-break: break-all; font-family: monospace; font-size: 0.8rem; color: #6b7280; background: #eef0f3; border-radius: 6px; padding: 10px; margin-bottom: 24px; }
+      .footer { font-size: 0.9rem; color: #9ca3af; text-align: center; margin-top: 24px; }
+      @media (max-width: 480px) { .container { padding: 18px 4vw; } .logo { width: 48px; height: 48px; line-height: 48px; font-size: 0.9rem; } }
+    </style>
+  </head>
+  <body style="background: #e0e7ef;">
+    <div class="container">
+      {% if logo_url %}<img src="{{ logo_url }}" alt="{{ app }}" class="logo" />{% endif %}
+      <h1>Novo host pedindo tunel</h1>
+      <p>
+        O host <b>{{ host }}</b> rodou o provisionamento e gerou uma chave nova pra
+        abrir tunel reverso. Ela so passa a valer depois que voce confirmar aqui:
+      </p>
+      <div class="key">{{ publicKey }}</div>
+      <a href="{{ approveUrl }}" class="button" target="_blank">
+        Ver pedido e aprovar
+      </a>
+      <p style="font-size:0.95rem; color:#6b7280;">
+        O link abre uma pagina de confirmacao -- clicar aqui no email nao aprova
+        nada sozinho. Se voce nao reconhece esse host, ignore.
+      </p>
+      <div class="footer">
+        {{ app }}<br>
+        &copy; {{ now().year }}
+      </div>
+    </div>
+  </body>
+</html>
