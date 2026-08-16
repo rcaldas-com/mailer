@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Incidente</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+      table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+      body { margin: 0; padding: 0; width: 100% !important; height: 100% !important; }
+      .container { max-width: 460px; margin: 0 auto; background: #f9fafb; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 32px 20px; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .logo { display: block; margin: 0 auto 24px auto; max-height: 72px; width: auto; }
+      h1 { font-size: 1.4rem; color: #22223b; margin-bottom: 4px; text-align: center; }
+      .host { text-align: center; font-size: 1.1rem; color: #4b5563; margin-bottom: 20px; font-weight: 600; }
+      .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+      .badge-critical { background: #fee2e2; color: #b91c1c; }
+      .badge-warning { background: #fef3c7; color: #b45309; }
+      .badge-resolved { background: #d1fae5; color: #047857; }
+      .summary { background: #fff; border-left: 4px solid #9ca3af; border-radius: 6px; padding: 14px; margin: 20px 0; color: #22223b; font-size: 1rem; }
+      .detail { font-family: monospace; font-size: 0.85rem; color: #4b5563; background: #eef0f3; border-radius: 6px; padding: 10px; margin-bottom: 20px; word-break: break-word; }
+      .button { display: block; width: 100%; background: #27272a; color: #fff !important; text-decoration: none; padding: 13px 0; border-radius: 8px; font-size: 1rem; font-weight: 600; text-align: center; margin-bottom: 20px; }
+      .footer { font-size: 0.85rem; color: #9ca3af; text-align: center; margin-top: 20px; }
+      @media (max-width: 480px) { .container { padding: 18px 4vw; } }
+    </style>
+  </head>
+  <body style="background: #e0e7ef;">
+    <div class="container">
+      {% if logo_url %}<img src="{{ logo_url }}" alt="{{ app }}" class="logo" />{% endif %}
+
+      <h1 style="text-align:center;">
+        {% if resolved %}
+          <span class="badge badge-resolved">Resolvido</span>
+        {% elif severity == 'critical' %}
+          <span class="badge badge-critical">Critico</span>
+        {% else %}
+          <span class="badge badge-warning">Alerta</span>
+        {% endif %}
+      </h1>
+
+      <div class="host">{{ host }}</div>
+
+      <div class="summary">{{ summary }}</div>
+
+      {% if detail %}<div class="detail">{{ detail }}</div>{% endif %}
+
+      {% if resolved %}
+        <p style="text-align:center; color:#6b7280; font-size:0.95rem;">
+          O host voltou para dentro do limite configurado.
+        </p>
+      {% endif %}
+
+      <a href="{{ hostUrl }}" class="button" target="_blank">Ver no Monitor</a>
+
+      <div class="footer">
+        {{ app }}<br>
+        &copy; {{ now().year }}
+      </div>
+    </div>
+  </body>
+</html>
