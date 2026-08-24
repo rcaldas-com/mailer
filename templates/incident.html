@@ -18,6 +18,15 @@
       .badge-resolved { background: #d1fae5; color: #047857; }
       .summary { background: #fff; border-left: 4px solid #9ca3af; border-radius: 6px; padding: 14px; margin: 20px 0; color: #22223b; font-size: 1rem; }
       .detail { font-family: monospace; font-size: 0.85rem; color: #4b5563; background: #eef0f3; border-radius: 6px; padding: 10px; margin-bottom: 20px; word-break: break-word; }
+      /* Trecho de log: fonte mono e rolagem horizontal em vez de quebra,
+         porque linha de log quebrada no meio fica ilegivel. */
+      .logtail { background:#0b0b0d; color:#d4d4d8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                 font-size:0.72rem; line-height:1.5; padding:12px 14px; border-radius:8px;
+                 white-space:pre; overflow-x:auto; margin:0 0 20px; text-align:left; }
+      .logtail-titulo { color:#6b7280; font-size:0.8rem; margin:0 0 6px; text-align:left; }
+      .button-secundario { display:block; width:100%; background:transparent; color:#27272a !important;
+                 border:1px solid #d4d4d8; text-decoration:none; padding:12px 0; border-radius:8px;
+                 font-size:0.95rem; font-weight:600; text-align:center; margin-bottom:20px; }
       .button { display: block; width: 100%; background: #27272a; color: #fff !important; text-decoration: none; padding: 13px 0; border-radius: 8px; font-size: 1rem; font-weight: 600; text-align: center; margin-bottom: 20px; }
       .footer { font-size: 0.85rem; color: #9ca3af; text-align: center; margin-top: 20px; }
       @media (max-width: 480px) { .container { padding: 18px 4vw; } }
@@ -49,7 +58,17 @@
         </p>
       {% endif %}
 
-      <a href="{{ hostUrl }}" class="button" target="_blank">Ver no Monitor</a>
+      {% if logTail %}
+        <p class="logtail-titulo">Ultimas linhas do log deste host:</p>
+        <div class="logtail">{{ logTail }}</div>
+      {% endif %}
+
+      {% if logUrl %}
+        <a href="{{ logUrl }}" class="button" target="_blank">Ver o log</a>
+        <a href="{{ hostUrl }}" class="button-secundario" target="_blank">Ver no Monitor</a>
+      {% else %}
+        <a href="{{ hostUrl }}" class="button" target="_blank">Ver no Monitor</a>
+      {% endif %}
 
       <div class="footer">
         {{ app }}<br>
