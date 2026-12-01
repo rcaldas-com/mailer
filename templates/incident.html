@@ -54,7 +54,7 @@
 
       {% if resolved %}
         <p style="text-align:center; color:#6b7280; font-size:0.95rem;">
-          O host voltou para dentro do limite configurado.
+          {% if resolvedNote %}{{ resolvedNote }}{% else %}O host voltou para dentro do limite configurado.{% endif %}
         </p>
       {% endif %}
 
